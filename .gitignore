@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# Env (NEVER commit secrets — HELIUS_API_KEY, JWT_SECRET, GOOGLE_CLIENT_ID etc.)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Vite cache
+.vite/
+
+# Drizzle internal cache (the actual migrations stay tracked)
+**/.drizzle/
+
+# Tmp
+tmp/
+*.tmp
+
+# Local-only working notes — not tracked, edit freely without merge conflicts.
+TASK.md
+PLAN.md

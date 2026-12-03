@@ -1,0 +1,246 @@
+/* Chainbook — base styles
+ * Neutral monochrome (paper / grey / graphite).
+ * Single sans family throughout — Inter for body AND titles. */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  color-scheme: light;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+
+  /* Surfaces — neutral, no tint. Page = paper, card = pure white. */
+  --color-bg: #fafafa;          /* page */
+  --color-bg-elev: #ffffff;     /* card / popover */
+  --color-surface: #f3f3f3;     /* subtle panel */
+  --color-surface-2: #e7e7e7;   /* hovered, active tab */
+
+  /* Hairline borders — slightly more visible greys so every card outline
+     reads as a deliberate frame rather than disappearing on white. */
+  --color-border: #d6d6d6;
+  --color-border-strong: #b8b8b8;
+
+  /* Foreground — all text is plain black. Hierarchy is conveyed by
+     size / weight / opacity in the components, not by graded greys. */
+  --color-fg: #000000;
+  --color-fg-muted: #000000;
+  --color-fg-faint: #000000;
+
+  /* Accent — lighter graphite. Used for links, focus rings, active tabs
+     & segmented controls. Primary CTAs share the same graphite (see
+     button tokens) so the whole UI reads as a calm B/W ledger. */
+  --color-accent: #525252;
+  --color-accent-hover: #3a3a3a;
+  --color-accent-soft: rgba(0, 0, 0, 0.05);
+  --color-on-accent: #ffffff;
+
+  /* Buttons & toggles — lighter graphite for a softer feel against the
+     near-white page. */
+  --color-button-bg: #525252;
+  --color-button-bg-hover: #3a3a3a;
+  --color-button-fg: #ffffff;
+
+  /* States — keep success a notably greener green so it reads separately
+     from the olive accent. Danger / warning stay warm. */
+  --color-brand: #ffd600;       /* brand yellow, shared with the logo */
+  --color-success: #3e6a40;
+  --color-success-soft: rgba(62, 106, 64, 0.12);
+  --color-danger: #b85a50;
+  --color-danger-soft: rgba(184, 90, 80, 0.10);
+  --color-warning: #b58a3a;
+
+  /* Effects — pure neutral shadow */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.10);
+  --shadow-pop: 0 12px 40px -12px rgba(0, 0, 0, 0.14);
+  --gradient-accent: linear-gradient(135deg, #555555 0%, #3a3a3a 100%);
+
+  /* "Matted frame" card surface — inner light grey panel wrapped by a
+     thick white border with a hairline outer outline. Cards built
+     from this combo: `background: var(--card-inner); border: 24px
+     solid var(--color-bg-elev); outline: 1px solid var(--color-border);`. */
+  --card-inner: #f3f3f3;
+
+  /* Antiqua serif — used for H1 titles only. Source Serif 4 has optical
+     sizing (opsz 8..60) so large display weights stay warm. */
+  --font-serif: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+/* Never allow horizontal page scroll — wide children (data tables) scroll inside
+   their own overflow-x:auto containers instead. overflow-x only, so vertical
+   scroll + sticky header are unaffected. */
+html,
+body {
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+input,
+button,
+select,
+textarea {
+  font: inherit;
+  color: var(--color-fg);
+}
+
+/* Single source-of-truth control height. Every form control + custom
+   popover trigger lines up against this so a row of <input>, <select>,
+   number-input, multi-select chip and date-range trigger is visually
+   level. Overridden for textareas (which must grow). */
+:root {
+  --control-h: 32px;
+}
+
+input,
+select,
+textarea {
+  background: var(--color-bg-elev);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0 11px;
+  height: var(--control-h);
+  box-sizing: border-box;
+  font: inherit;
+  outline: none;
+  transition: border-color 120ms, box-shadow 120ms;
+}
+textarea {
+  height: auto;
+  min-height: calc(var(--control-h) * 2);
+  padding: 8px 11px;
+}
+
+/* Native <select> should look identical to our custom dropdown triggers
+   (AssetSelect, WalletMultiSelect, etc): same font-size, same chevron,
+   same border/hover. The chevron SVG matches the one used inline in
+   those triggers — path d="M3 4.5L6 7.5L9 4.5" — so an eye doesn't see
+   different glyphs across screens. */
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  font-size: 13px;
+  padding-right: 30px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none'><path d='M3 4.5L6 7.5L9 4.5' stroke='%23000000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 10px 10px;
+}
+select:hover {
+  border-color: var(--color-border-strong);
+}
+select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+/* The faint/muted/fg tokens all collapsed to pure black under the
+   current neutral theme, which made placeholders read as already-typed
+   text. Mute them down to ~40% so the affordance is "hint" again. */
+::placeholder {
+  color: color-mix(in srgb, var(--color-fg) 40%, var(--color-bg-elev));
+  opacity: 1; /* Firefox lowers placeholder opacity by default — override. */
+}
+
+/* H1 titles share the body sans (Inter), fixed at 28px across views.
+   The .display-serif hook is kept as an alias for backwards-compat. */
+h1,
+h1.display,
+.display-serif {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-size: 28px;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-feature-settings: 'tnum';
+}
+
+/* Tables — unified shell. Every <table> in the app gets a 10px
+   rounded outline. We switch to border-spacing:0 / collapse:separate
+   so border-radius actually clips the corners; per-cell hairlines
+   (already set in each component as `tbody td { border-bottom: ... }`)
+   keep their original look because the spacing is zero. */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--color-bg-elev);
+}
+/* tbody's last cell would otherwise paint a hairline over the rounded
+   corner — drop it so the bottom edge stays smooth. Individual
+   components can still override per-row. */
+tbody tr:last-child > td {
+  border-bottom: 0;
+}
+/* Header cells are explicitly white so they don't pick up a tinted
+   surface when a sticky thead overlaps a coloured panel. */
+thead th {
+  background: var(--color-bg-elev);
+}
+
+/* Scrollbar — warm muted */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-fg-faint);
+}
+/* Phone: horizontal scroll containers (tabs, wide tables) still pan by
+   touch, but never show a scrollbar strip. Vertical scrollbars keep the
+   styling above. */
+@media (max-width: 720px) {
+  ::-webkit-scrollbar:horizontal {
+    display: none;
+  }
+}

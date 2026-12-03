@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /api/
+Disallow: /admin
+Disallow: /auth/
+Disallow: /transfers
+Disallow: /dashboard
+Disallow: /reports
+Disallow: /snapshots
+Disallow: /configuration
+
+Sitemap: https://chainbook.me/sitemap.xml

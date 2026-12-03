@@ -1,0 +1,30 @@
+{
+  "name": "chainbook",
+  "version": "2.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Blockchain accounting & reporting (Solana first). See SPEC.md.",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,magenta \"npm run dev --workspace=backend\" \"npm run dev --workspace=frontend\"",
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "test": "npm test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "db:up": "launchctl load -w ~/Library/LaunchAgents/com.chainbook.postgresql.plist 2>/dev/null; until pg_isready -h localhost -p 5432 -q; do sleep 0.3; done; echo 'Postgres up on :5432'",
+    "db:down": "launchctl unload ~/Library/LaunchAgents/com.chainbook.postgresql.plist 2>/dev/null; echo 'Postgres stopped'",
+    "migrate": "npm run migrate --workspace=backend"
+  },
+  "engines": {
+    "node": ">=20.10"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.20.0",
+    "concurrently": "^9.2.1",
+    "pg": "^8.20.0"
+  }
+}

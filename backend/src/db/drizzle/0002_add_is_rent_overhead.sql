@@ -1,0 +1,1 @@
+ALTER TABLE "transfers" ADD COLUMN "is_rent_overhead" boolean DEFAULT false NOT NULL;

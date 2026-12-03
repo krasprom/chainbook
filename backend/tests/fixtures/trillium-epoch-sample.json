@@ -1,0 +1,5 @@
+[
+  {"epoch": 1050, "vote_account_pubkey": "BbM5kJgrwEj3tYFfBPnjcARB54wDUHkXmLUTkazUmt2x", "identity_pubkey": "6xWLi1TDSh65fWsSqE1zdvANTSuVDRMx4ghsGJwgunS8", "total_block_rewards_after_burn": 28.16242, "vote_cost": 2.1537, "mev_to_validator": 12.27808, "validator_inflation_reward": 10.33426},
+  {"epoch": 1050, "vote_account_pubkey": "OtherVote1111111111111111111111111111111111", "identity_pubkey": "OtherIdent111111111111111111111111111111111", "total_block_rewards_after_burn": 1.5, "vote_cost": null, "mev_to_validator": 0.0, "validator_inflation_reward": 0.2},
+  {"epoch": 1050, "vote_account_pubkey": 42, "identity_pubkey": "bad-row"}
+]

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf9f5" />
+    <meta name="color-scheme" content="light" />
+
+    <title>Chainbook — personal accounting for Solana wallets</title>
+    <meta
+      name="description"
+      content="Personal accounting for Solana wallets — one ledger across wallets, swaps collapsed, USD prices at block time, snapshots and tax-ready exports."
+    />
+    <meta
+      name="keywords"
+      content="Solana, Solana wallet, blockchain accounting, crypto ledger, on-chain accounting, Helius, transaction history, swap, Jupiter, Raydium, Kamino, flash loan, address poisoning, anti-spoofing, dust spam, USD pricing, DefiLlama, categories, address book, Chainbook"
+    />
+    <meta name="author" content="Chainbook" />
+    <meta name="application-name" content="Chainbook" />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+    <link rel="mask-icon" href="/images/favicon.svg" color="#3E6A40" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="canonical" href="https://chainbook.me/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Chainbook" />
+    <meta property="og:title" content="Chainbook — personal accounting for Solana wallets" />
+    <meta
+      property="og:description"
+      content="One readable ledger across many Solana wallets. Every transfer classified, swap collapsed, counterparty named, priced in USD at block time. Anti-spoofing, categories, notes, full backup."
+    />
+    <meta property="og:url" content="https://chainbook.me/" />
+    <meta property="og:image" content="https://chainbook.me/images/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chainbook — personal accounting for Solana wallets" />
+    <meta
+      name="twitter:description"
+      content="One readable ledger across many Solana wallets. Every transfer classified, swap collapsed, counterparty named, priced in USD at block time."
+    />
+    <meta name="twitter:image" content="https://chainbook.me/images/og-card.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://chainbook.me/#organization",
+            "name": "Chainbook",
+            "url": "https://chainbook.me/",
+            "logo": "https://chainbook.me/images/apple-touch-icon.png"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://chainbook.me/#website",
+            "url": "https://chainbook.me/",
+            "name": "Chainbook",
+            "publisher": { "@id": "https://chainbook.me/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Chainbook",
+            "url": "https://chainbook.me/",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Web",
+            "description": "Personal accounting for Solana wallets: one readable ledger across wallets, multi-leg swaps collapsed, spam and address-poisoning filtered, USD prices at block time, portfolio snapshots at any date, DeFi position discovery and tax-ready exports (US Form 8949, Germany, UK).",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": { "@id": "https://chainbook.me/#organization" }
+          }
+        ]
+      }
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NE98FJ9KEZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-NE98FJ9KEZ');
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

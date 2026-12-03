@@ -1,0 +1,55 @@
+# Chainbook
+
+> Chainbook is a personal accounting ledger for Solana wallets. It turns
+> raw on-chain transaction history into a single readable ledger across
+> multiple wallets: every transfer classified, multi-leg swaps and flash
+> loans collapsed into one net row, counterparties named, and everything
+> priced in USD at block time.
+
+Chainbook (chainbook.me) is not affiliated with any other product using
+the name "Chainbook". This is the Solana-specific wallet ledger.
+
+## Product
+
+- [Homepage](https://chainbook.me/): overview, feature summary
+- [FAQ](https://chainbook.me/faq): direct answers on syncing, USD
+  pricing, categories, filters, backups, DeFi positions, tax exports,
+  label encryption
+- [Tax export jurisdictions](https://chainbook.me/faq#tax-exports): FIFO
+  cost-basis rules for US (Form 8949), Germany (Anlage SO / §23 EStG),
+  UK (SA108 / Section 104 pooling), Switzerland (wealth valuation)
+- [Export Solana transactions to CSV](https://chainbook.me/tools/export-solana-transactions-csv):
+  how to get a classified, USD-priced CSV of any wallet's history
+- [Wallet balance on any date](https://chainbook.me/tools/solana-wallet-balance-on-date):
+  reconstruct per-token holdings with historical USD values for a past date
+
+## Key facts
+
+- Multi-wallet ledger: syncs Solana on-chain history via Helius,
+  normalizes it into typed transfers (SWAP, TRANSFER, STAKE, flash-loan
+  legs, etc.)
+- Net-collapse of multi-leg transactions: swaps and flash loans that
+  arrive as 3-6 separate legs render as a single net row
+- USD pricing at block time via DefiLlama, with stablecoins pinned to
+  $1.00 and implied-price fallback from swap ratios
+- Anti-spoofing: detects dust transfers from addresses that mimic real
+  counterparties (address-poisoning attacks), plus user-curated
+  spam-mint blocklisting
+- DeFi position discovery (live): Kamino (lending, vaults, CLMM,
+  farms), Meteora (DLMM, DAMM v2, stake-for-fee), Jupiter (Perpetuals,
+  Limit Orders, DCA)
+- Portfolio snapshot at any past date; holdings/net-flow charts
+  anchored to the true on-chain balance
+- Tax-style exports with jurisdiction-specific cost-basis models:
+  US FIFO (Form 8949), Germany FIFO with 1-year exemption, UK
+  Section 104 pooling; Switzerland wealth valuation on the roadmap
+- Read-only against Solana: never touches private keys, never signs
+  transactions
+- Optional end-to-end label encryption (wallet/contact labels only;
+  addresses and amounts are public on-chain anyway)
+- Sign-in: email+password, Google, GitHub, or Solana wallet
+  (SIWS-style signature)
+
+## Contact
+
+- Support: https://github.com/krasprom/chainbook/issues
